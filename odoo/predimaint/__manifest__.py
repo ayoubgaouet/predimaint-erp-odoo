@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'PrediMaint - Maintenance prédictive',
-    'version': '17.0.1.0.0',
+    'version': '17.0.1.1.0',
     'summary': "Score de santé des équipements, seuils capteurs et alertes "
                "prédictives reçues de la chaîne Big Data",
     'description': """
@@ -20,7 +20,8 @@ Extension du module Maintenance d'Odoo 17 :
     'author': 'Équipe PrediMaint',
     'category': 'Manufacturing/Maintenance',
     'license': 'LGPL-3',
-    'depends': ['maintenance', 'stock'],
+    # purchase_stock : route « Acheter » et règles de réapprovisionnement (séance S11).
+    'depends': ['maintenance', 'stock', 'purchase', 'purchase_stock'],
     'data': [
         'security/ir.model.access.csv',
         'data/ir_sequence_data.xml',
@@ -30,6 +31,7 @@ Extension du module Maintenance d'Odoo 17 :
         'views/maintenance_request_views.xml',
         'views/menus.xml',
         'data/predimaint_data.xml',
+        'data/predimaint_pieces_data.xml',
     ],
     'installable': True,
     'application': False,

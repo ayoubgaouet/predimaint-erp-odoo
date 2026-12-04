@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Séance S11 : achats et pièces détachées. Fichier généré ; fournisseurs fictifs. -->
+<odoo>
+    <data noupdate="1">
+        <!-- Catégorie de produits -->
+        <record id="product_category_pieces" model="product.category">
+            <field name="name">Pièces détachées maintenance</field>
+            <field name="parent_id" ref="product.product_category_all"/>
+        </record>
+
+        <!-- Fournisseurs (fictifs) -->
+        <record id="fournisseur_transmission" model="res.partner">
+            <field name="name">Roulements et Transmission Cap Bon</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank" eval="1"/>
+            <field name="city">Nabeul</field>
+            <field name="country_id" ref="base.tn"/>
+        </record>
+        <record id="fournisseur_hydraulique" model="res.partner">
+            <field name="name">Hydraulique du Sahel</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank" eval="1"/>
+            <field name="city">Sousse</field>
+            <field name="country_id" ref="base.tn"/>
+        </record>
+        <record id="fournisseur_air" model="res.partner">
+            <field name="name">Air Comprimé Méditerranée</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank" eval="1"/>
+            <field name="city">Tunis</field>
+            <field name="country_id" ref="base.tn"/>
+        </record>
+        <record id="fournisseur_electrique" model="res.partner">
+            <field name="name">Électro Industrie Nabeul</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank" eval="1"/>
+            <field name="city">Nabeul</field>
+            <field name="country_id" ref="base.tn"/>
+        </record>
+        <record id="fournisseur_pompes" model="res.partner">
+            <field name="name">Pompes et Fluides Bizerte</field>
+            <field name="is_company" eval="True"/>
+            <field name="supplier_rank" eval="1"/>
+            <field name="city">Bizerte</field>
+            <field name="country_id" ref="base.tn"/>
+        </record>
+
+        <!-- 30 pièces détachées : stockables, achetables, route « Acheter », fournisseur principal -->
+        <record id="piece_roul_6205" model="product.product">
+            <field name="name">Roulement à billes 6205-2RS</field>
+            <field name="default_code">PD-ROUL-6205</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="18.5"/>
+            <field name="description_purchase">Usage : Moteurs, pompes, convoyeurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 18.5, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_roul_6308" model="product.product">
+            <field name="name">Roulement à billes 6308-2RS</field>
+            <field name="default_code">PD-ROUL-6308</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="42"/>
+            <field name="description_purchase">Usage : Presses, compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 42, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_roul_22212" model="product.product">
+            <field name="name">Roulement à rotule 22212</field>
+            <field name="default_code">PD-ROUL-22212</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="165"/>
+            <field name="description_purchase">Usage : Presses</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 165, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_cour_spa1250" model="product.product">
+            <field name="name">Courroie trapézoïdale SPA 1250</field>
+            <field name="default_code">PD-COUR-SPA1250</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="24"/>
+            <field name="description_purchase">Usage : Compresseurs, convoyeurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 24, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_cour_htd8m" model="product.product">
+            <field name="name">Courroie crantée HTD 8M-1200</field>
+            <field name="default_code">PD-COUR-HTD8M</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="58"/>
+            <field name="description_purchase">Usage : Convoyeurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 58, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_acco_elast" model="product.product">
+            <field name="name">Accouplement élastique</field>
+            <field name="default_code">PD-ACCO-ELAST</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="95"/>
+            <field name="description_purchase">Usage : Pompes, compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 95, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_band_conv" model="product.product">
+            <field name="name">Bande transporteuse (mètre)</field>
+            <field name="default_code">PD-BAND-CONV</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="70"/>
+            <field name="description_purchase">Usage : Convoyeurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 70, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_roul_conv" model="product.product">
+            <field name="name">Rouleau porteur de convoyeur</field>
+            <field name="default_code">PD-ROUL-CONV</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="35"/>
+            <field name="description_purchase">Usage : Convoyeurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_transmission'), 'price': 35, 'min_qty': 1, 'delay': 3})]"/>
+        </record>
+        <record id="piece_join_verin" model="product.product">
+            <field name="name">Kit de joints de vérin</field>
+            <field name="default_code">PD-JOIN-VERIN</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="120"/>
+            <field name="description_purchase">Usage : Presses</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_hydraulique'), 'price': 120, 'min_qty': 1, 'delay': 5})]"/>
+        </record>
+        <record id="piece_flex_hp" model="product.product">
+            <field name="name">Flexible hydraulique haute pression 1/2"</field>
+            <field name="default_code">PD-FLEX-HP</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="65"/>
+            <field name="description_purchase">Usage : Presses</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_hydraulique'), 'price': 65, 'min_qty': 1, 'delay': 5})]"/>
+        </record>
+        <record id="piece_filt_hyd" model="product.product">
+            <field name="name">Filtre hydraulique de retour</field>
+            <field name="default_code">PD-FILT-HYD</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="38"/>
+            <field name="description_purchase">Usage : Presses</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_hydraulique'), 'price': 38, 'min_qty': 1, 'delay': 5})]"/>
+        </record>
+        <record id="piece_huil_hlp46" model="product.product">
+            <field name="name">Huile hydraulique HLP 46 (bidon 20 L)</field>
+            <field name="default_code">PD-HUIL-HLP46</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="110"/>
+            <field name="description_purchase">Usage : Presses</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_hydraulique'), 'price': 110, 'min_qty': 1, 'delay': 5})]"/>
+        </record>
+        <record id="piece_clap_secu" model="product.product">
+            <field name="name">Clapet de sécurité hydraulique</field>
+            <field name="default_code">PD-CLAP-SECU</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="210"/>
+            <field name="description_purchase">Usage : Presses</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_hydraulique'), 'price': 210, 'min_qty': 1, 'delay': 5})]"/>
+        </record>
+        <record id="piece_capt_pres" model="product.product">
+            <field name="name">Capteur de pression 0-250 bar</field>
+            <field name="default_code">PD-CAPT-PRES</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="185"/>
+            <field name="description_purchase">Usage : Presses, pompes</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_hydraulique'), 'price': 185, 'min_qty': 1, 'delay': 5})]"/>
+        </record>
+        <record id="piece_filt_air" model="product.product">
+            <field name="name">Filtre à air de compresseur</field>
+            <field name="default_code">PD-FILT-AIR</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="45"/>
+            <field name="description_purchase">Usage : Compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_air'), 'price': 45, 'min_qty': 1, 'delay': 4})]"/>
+        </record>
+        <record id="piece_filt_huile" model="product.product">
+            <field name="name">Filtre à huile de compresseur</field>
+            <field name="default_code">PD-FILT-HUILE</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="32"/>
+            <field name="description_purchase">Usage : Compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_air'), 'price': 32, 'min_qty': 1, 'delay': 4})]"/>
+        </record>
+        <record id="piece_sepa_huile" model="product.product">
+            <field name="name">Séparateur air/huile</field>
+            <field name="default_code">PD-SEPA-HUILE</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="140"/>
+            <field name="description_purchase">Usage : Compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_air'), 'price': 140, 'min_qty': 1, 'delay': 4})]"/>
+        </record>
+        <record id="piece_huil_comp" model="product.product">
+            <field name="name">Huile de compresseur synthétique (5 L)</field>
+            <field name="default_code">PD-HUIL-COMP</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="85"/>
+            <field name="description_purchase">Usage : Compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_air'), 'price': 85, 'min_qty': 1, 'delay': 4})]"/>
+        </record>
+        <record id="piece_soup_secu" model="product.product">
+            <field name="name">Soupape de sécurité 10 bar</field>
+            <field name="default_code">PD-SOUP-SECU</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="75"/>
+            <field name="description_purchase">Usage : Compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_air'), 'price': 75, 'min_qty': 1, 'delay': 4})]"/>
+        </record>
+        <record id="piece_purg_auto" model="product.product">
+            <field name="name">Purgeur automatique de condensats</field>
+            <field name="default_code">PD-PURG-AUTO</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="60"/>
+            <field name="description_purchase">Usage : Compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_air'), 'price': 60, 'min_qty': 1, 'delay': 4})]"/>
+        </record>
+        <record id="piece_mote_2k2" model="product.product">
+            <field name="name">Moteur électrique 2,2 kW</field>
+            <field name="default_code">PD-MOTE-2K2</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="690"/>
+            <field name="description_purchase">Usage : Convoyeurs, pompes</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_electrique'), 'price': 690, 'min_qty': 1, 'delay': 2})]"/>
+        </record>
+        <record id="piece_cont_25a" model="product.product">
+            <field name="name">Contacteur 25 A</field>
+            <field name="default_code">PD-CONT-25A</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="55"/>
+            <field name="description_purchase">Usage : Toutes machines</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_electrique'), 'price': 55, 'min_qty': 1, 'delay': 2})]"/>
+        </record>
+        <record id="piece_rela_ther" model="product.product">
+            <field name="name">Relais thermique 9-13 A</field>
+            <field name="default_code">PD-RELA-THER</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="48"/>
+            <field name="description_purchase">Usage : Toutes machines</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_electrique'), 'price': 48, 'min_qty': 1, 'delay': 2})]"/>
+        </record>
+        <record id="piece_vari_2k2" model="product.product">
+            <field name="name">Variateur de fréquence 2,2 kW</field>
+            <field name="default_code">PD-VARI-2K2</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="850"/>
+            <field name="description_purchase">Usage : Convoyeurs, pompes</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_electrique'), 'price': 850, 'min_qty': 1, 'delay': 2})]"/>
+        </record>
+        <record id="piece_capt_indu" model="product.product">
+            <field name="name">Détecteur inductif M18</field>
+            <field name="default_code">PD-CAPT-INDU</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="39"/>
+            <field name="description_purchase">Usage : Convoyeurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_electrique'), 'price': 39, 'min_qty': 1, 'delay': 2})]"/>
+        </record>
+        <record id="piece_capt_temp" model="product.product">
+            <field name="name">Sonde de température PT100</field>
+            <field name="default_code">PD-CAPT-TEMP</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="52"/>
+            <field name="description_purchase">Usage : Toutes machines</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_electrique'), 'price': 52, 'min_qty': 1, 'delay': 2})]"/>
+        </record>
+        <record id="piece_capt_vib" model="product.product">
+            <field name="name">Capteur de vibration piézoélectrique</field>
+            <field name="default_code">PD-CAPT-VIB</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="240"/>
+            <field name="description_purchase">Usage : Toutes machines</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_electrique'), 'price': 240, 'min_qty': 1, 'delay': 2})]"/>
+        </record>
+        <record id="piece_garn_meca" model="product.product">
+            <field name="name">Garniture mécanique de pompe</field>
+            <field name="default_code">PD-GARN-MECA</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="130"/>
+            <field name="description_purchase">Usage : Pompes</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_pompes'), 'price': 130, 'min_qty': 1, 'delay': 7})]"/>
+        </record>
+        <record id="piece_turb_pomp" model="product.product">
+            <field name="name">Turbine de pompe centrifuge</field>
+            <field name="default_code">PD-TURB-POMP</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="320"/>
+            <field name="description_purchase">Usage : Pompes</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_pompes'), 'price': 320, 'min_qty': 1, 'delay': 7})]"/>
+        </record>
+        <record id="piece_join_tori" model="product.product">
+            <field name="name">Lot de joints toriques</field>
+            <field name="default_code">PD-JOIN-TORI</field>
+            <field name="detailed_type">product</field>
+            <field name="categ_id" ref="product_category_pieces"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="standard_price" eval="22"/>
+            <field name="description_purchase">Usage : Pompes, compresseurs</field>
+            <field name="route_ids" eval="[(4, ref('purchase_stock.route_warehouse0_buy'))]"/>
+            <field name="seller_ids" eval="[(0, 0, {'partner_id': ref('fournisseur_pompes'), 'price': 22, 'min_qty': 1, 'delay': 7})]"/>
+        </record>
+
+        <!-- Stock minimum et maximum : sous le minimum, Odoo propose un achat jusqu'au maximum -->
+        <record id="regle_piece_roul_6205" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_roul_6205"/>
+            <field name="product_min_qty" eval="4"/>
+            <field name="product_max_qty" eval="12"/>
+        </record>
+        <record id="regle_piece_roul_6308" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_roul_6308"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="6"/>
+        </record>
+        <record id="regle_piece_roul_22212" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_roul_22212"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="3"/>
+        </record>
+        <record id="regle_piece_cour_spa1250" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_cour_spa1250"/>
+            <field name="product_min_qty" eval="4"/>
+            <field name="product_max_qty" eval="10"/>
+        </record>
+        <record id="regle_piece_cour_htd8m" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_cour_htd8m"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="5"/>
+        </record>
+        <record id="regle_piece_acco_elast" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_acco_elast"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="3"/>
+        </record>
+        <record id="regle_piece_band_conv" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_band_conv"/>
+            <field name="product_min_qty" eval="10"/>
+            <field name="product_max_qty" eval="30"/>
+        </record>
+        <record id="regle_piece_roul_conv" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_roul_conv"/>
+            <field name="product_min_qty" eval="4"/>
+            <field name="product_max_qty" eval="12"/>
+        </record>
+        <record id="regle_piece_join_verin" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_join_verin"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="5"/>
+        </record>
+        <record id="regle_piece_flex_hp" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_flex_hp"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="6"/>
+        </record>
+        <record id="regle_piece_filt_hyd" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_filt_hyd"/>
+            <field name="product_min_qty" eval="3"/>
+            <field name="product_max_qty" eval="8"/>
+        </record>
+        <record id="regle_piece_huil_hlp46" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_huil_hlp46"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="6"/>
+        </record>
+        <record id="regle_piece_clap_secu" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_clap_secu"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="2"/>
+        </record>
+        <record id="regle_piece_capt_pres" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_capt_pres"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="3"/>
+        </record>
+        <record id="regle_piece_filt_air" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_filt_air"/>
+            <field name="product_min_qty" eval="3"/>
+            <field name="product_max_qty" eval="8"/>
+        </record>
+        <record id="regle_piece_filt_huile" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_filt_huile"/>
+            <field name="product_min_qty" eval="3"/>
+            <field name="product_max_qty" eval="8"/>
+        </record>
+        <record id="regle_piece_sepa_huile" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_sepa_huile"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="4"/>
+        </record>
+        <record id="regle_piece_huil_comp" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_huil_comp"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="5"/>
+        </record>
+        <record id="regle_piece_soup_secu" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_soup_secu"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="3"/>
+        </record>
+        <record id="regle_piece_purg_auto" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_purg_auto"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="3"/>
+        </record>
+        <record id="regle_piece_mote_2k2" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_mote_2k2"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="2"/>
+        </record>
+        <record id="regle_piece_cont_25a" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_cont_25a"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="6"/>
+        </record>
+        <record id="regle_piece_rela_ther" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_rela_ther"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="5"/>
+        </record>
+        <record id="regle_piece_vari_2k2" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_vari_2k2"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="2"/>
+        </record>
+        <record id="regle_piece_capt_indu" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_capt_indu"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="6"/>
+        </record>
+        <record id="regle_piece_capt_temp" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_capt_temp"/>
+            <field name="product_min_qty" eval="2"/>
+            <field name="product_max_qty" eval="5"/>
+        </record>
+        <record id="regle_piece_capt_vib" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_capt_vib"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="3"/>
+        </record>
+        <record id="regle_piece_garn_meca" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_garn_meca"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="4"/>
+        </record>
+        <record id="regle_piece_turb_pomp" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_turb_pomp"/>
+            <field name="product_min_qty" eval="1"/>
+            <field name="product_max_qty" eval="2"/>
+        </record>
+        <record id="regle_piece_join_tori" model="stock.warehouse.orderpoint">
+            <field name="product_id" ref="piece_join_tori"/>
+            <field name="product_min_qty" eval="3"/>
+            <field name="product_max_qty" eval="10"/>
+        </record>
+    </data>
+
+    <!-- Stock de départ : rejoué à chaque mise à jour, mais sans effet sur une pièce qui a déjà du stock -->
+    <data>
+        <function model="product.product" name="_predimaint_set_initial_stock">
+            <value eval="{'predimaint.piece_roul_6205': 8, 'predimaint.piece_roul_6308': 3, 'predimaint.piece_roul_22212': 2, 'predimaint.piece_cour_spa1250': 6, 'predimaint.piece_cour_htd8m': 2, 'predimaint.piece_acco_elast': 1, 'predimaint.piece_band_conv': 15, 'predimaint.piece_roul_conv': 6, 'predimaint.piece_join_verin': 3, 'predimaint.piece_flex_hp': 4, 'predimaint.piece_filt_hyd': 5, 'predimaint.piece_huil_hlp46': 4, 'predimaint.piece_clap_secu': 1, 'predimaint.piece_capt_pres': 2, 'predimaint.piece_filt_air': 6, 'predimaint.piece_filt_huile': 5, 'predimaint.piece_sepa_huile': 2, 'predimaint.piece_huil_comp': 3, 'predimaint.piece_soup_secu': 2, 'predimaint.piece_purg_auto': 1, 'predimaint.piece_mote_2k2': 1, 'predimaint.piece_cont_25a': 4, 'predimaint.piece_rela_ther': 3, 'predimaint.piece_vari_2k2': 1, 'predimaint.piece_capt_indu': 3, 'predimaint.piece_capt_temp': 3, 'predimaint.piece_capt_vib': 1, 'predimaint.piece_garn_meca': 2, 'predimaint.piece_turb_pomp': 1, 'predimaint.piece_join_tori': 6}"/>
+        </function>
+    </data>
+</odoo>

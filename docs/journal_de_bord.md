@@ -97,6 +97,19 @@ et POMPE-05 (66) en Surveillance ; les 16 autres en Normal.
 | --- | --- |
 | Note de cadrage | `docs/rapport/Note_de_cadrage_ERP_S11.pdf` : contexte, acteurs, processus AS-IS et irritants, processus TO-BE dans Odoo, KPI, périmètre, planning des séances restantes, risques et parades. |
 | Rapport final | La même analyse forme le chapitre 1 du rapport commun (ERP et Big Data). |
+| Achats | Modules `purchase` et `purchase_stock` installés (dépendances du module, version `17.0.1.1.0`). |
+| Fournisseurs | 5 fournisseurs fictifs (Nabeul, Sousse, Tunis, Bizerte), un par famille de pièces, avec leur délai de livraison. |
+| Pièces détachées | **30 pièces** dans la catégorie « Pièces détachées maintenance » : stockables, achetables, non vendables, route « Acheter », fournisseur principal et prix (`data/predimaint_pieces_data.xml`, généré par `scripts/generer_pieces.py`). |
+| Stock minimum | 30 règles de réapprovisionnement (min / max) : sous le minimum, Odoo propose un achat jusqu'au maximum. |
+| Stock de départ | 106 pièces en stock, par un ajustement d'inventaire standard ; aucune pièce sous le minimum au départ. |
+| Tests | 2 tests ajoutés (30 pièces complètes avec règle ; stock de départ non doublé) : **19 tests, 0 échec, 0 erreur**. Mise à jour de la base `predimaint` : 0 avertissement. |
+
+### Difficultés et corrections
+
+| Problème | Correction |
+| --- | --- |
+| Une balise `<function>` placée dans un bloc `noupdate` n'est exécutée qu'à l'installation, pas à la mise à jour : le stock de départ n'aurait jamais été créé dans la base existante. | Bloc séparé sans `noupdate`, et méthode `_predimaint_set_initial_stock` qui ignore une pièce ayant déjà du stock : rejouable sans doubler le stock ni écraser un inventaire. |
+| Une route « Acheter » est nécessaire pour qu'une règle de stock minimum crée une demande d'achat. | Dépendance explicite à `purchase_stock` et route `purchase_stock.route_warehouse0_buy` sur chaque pièce. |
 
 ### Choix à justifier
 
@@ -104,6 +117,6 @@ et POMPE-05 (66) en Surveillance ; les 16 autres en Normal.
   en 2015) plutôt que fixées à l'avance : aucun chiffre inventé.
 - **Décision humaine** : la plateforme ne planifie aucune intervention ; le responsable valide chaque alerte.
 
-### Reste à faire pour S11
+### Prochaine étape (S12, samedi 05/12)
 
-Module Achats, 30 pièces détachées, fournisseurs et stock minimum.
+Kanban des équipements coloré par état de santé ; graphique et tableau croisé des alertes.

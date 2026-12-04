@@ -215,3 +215,32 @@ class TestPredimaint(TransactionCase):
                 'sensor_ref': 'TEST-01', 'measure_type': 'temperature', 'value': value})
         self.equipment.invalidate_recordset(['alert_count'])
         self.assertEqual(self.equipment.alert_count, 3)
+
+    # ------------------------------------------------------------------
+    # Pièces détachées et achats (séance S11)
+    # ------------------------------------------------------------------
+
+    def test_spare_parts_data(self):
+        """Les 30 pièces sont stockables, achetables, ont un fournisseur et un stock minimum."""
+        category = self.env.ref('predimaint.product_category_pieces')
+        parts = self.env['product.product'].search([('categ_id', '=', category.id)])
+        self.assertEqual(len(parts), 30)
+        buy = self.env.ref('purchase_stock.route_warehouse0_buy')
+        for part in parts:
+            self.assertEqual(part.detailed_type, 'product', part.default_code)
+            self.assertTrue(part.purchase_ok, part.default_code)
+            self.assertTrue(part.seller_ids, part.default_code)
+            self.assertIn(buy, part.route_ids, part.default_code)
+        orderpoints = self.env['stock.warehouse.orderpoint'].search(
+            [('product_id', 'in', parts.ids)])
+        self.assertEqual(len(orderpoints), 30)
+        self.assertTrue(all(op.product_max_qty > op.product_min_qty for op in orderpoints))
+
+    def test_initial_stock_not_doubled(self):
+        """Rejouer le stock de départ ne double pas le stock d'une pièce."""
+        part = self.env.ref('predimaint.piece_roul_6205')
+        before = part.qty_available
+        self.assertGreater(before, 0)
+        self.env['product.product']._predimaint_set_initial_stock(
+            {'predimaint.piece_roul_6205': 8})
+        self.assertEqual(part.qty_available, before)
