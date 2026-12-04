@@ -86,3 +86,24 @@ et POMPE-05 (66) en Surveillance ; les 16 autres en Normal.
   `maintenance_type in ['preventive', 'corrective']` : les demandes prédictives n'y
   apparaissent pas. À traiter par héritage de l'action.
 - Webhook sortant vers le connecteur ; import CSV de l'historique.
+
+---
+
+## Séance S11 : 04/12/2026 · Note de cadrage
+
+### Ce qui est réalisé
+
+| Élément | Détail |
+| --- | --- |
+| Note de cadrage | `docs/rapport/Note_de_cadrage_ERP_S11.pdf` : contexte, acteurs, processus AS-IS et irritants, processus TO-BE dans Odoo, KPI, périmètre, planning des séances restantes, risques et parades. |
+| Rapport final | La même analyse forme le chapitre 1 du rapport commun (ERP et Big Data). |
+
+### Choix à justifier
+
+- **Valeurs de référence des KPI calculées sur l'historique** (jeu Azure PdM, 243 pannes et 671 interventions
+  en 2015) plutôt que fixées à l'avance : aucun chiffre inventé.
+- **Décision humaine** : la plateforme ne planifie aucune intervention ; le responsable valide chaque alerte.
+
+### Reste à faire pour S11
+
+Module Achats, 30 pièces détachées, fournisseurs et stock minimum.

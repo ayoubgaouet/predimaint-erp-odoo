@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Note de cadrage – Mini-projet ERP Programming – S11</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm 17mm;
+          @bottom-center { content: "Note de cadrage · Mini-projet ERP Programming · page " counter(page) " / " counter(pages);
+                           font: 8.5pt "Segoe UI", Arial, sans-serif; color: #7B8794; } }
+  :root { --accent: #714B67; --encre: #1F2933; --gris: #52606D; --trait: #E4DCE2; --fond: #F7F3F6; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.45;
+         color: var(--encre); margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4px; line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); margin: 20px 0 8px; padding-bottom: 4px;
+       border-bottom: 2px solid var(--trait); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 5px; break-after: avoid; }
+  p { margin: 0 0 7px; }
+  ul { margin: 0 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.4pt; break-inside: avoid; }
+  table.long { break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--fond); text-align: left; font-weight: 600; color: var(--gris);
+       border-bottom: 1.5px solid var(--trait); padding: 5px 7px; }
+  td { border-bottom: 1px solid var(--trait); padding: 5px 7px; vertical-align: top; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.9pt; background: #F1ECF0;
+         padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8.2pt; background: #F6F4F6; border: 1px solid var(--trait);
+        border-radius: 5px; padding: 8px 10px; white-space: pre-wrap; margin: 4px 0 10px; break-inside: avoid; }
+  .entete { border-left: 5px solid var(--accent); padding: 4px 0 4px 14px; margin-bottom: 14px; }
+  .sous-titre { color: var(--gris); font-size: 10.5pt; margin: 2px 0 0; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 24px; font-size: 9.6pt; color: var(--gris);
+          background: var(--fond); padding: 9px 13px; border-radius: 6px; margin: 10px 0 14px; }
+  .meta b { color: var(--encre); font-weight: 600; }
+  .resume { background: #FFFBEA; border: 1px solid #F0D98C; border-radius: 6px; padding: 9px 13px; margin-bottom: 6px; }
+  .etat { display: inline-block; font-size: 8.4pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+  .fait { background: #DDF3E4; color: #1E7B45; }
+  .partiel { background: #FFF0CC; color: #8A5A00; }
+  .afaire { background: #ECEFF3; color: #52606D; }
+  figure { margin: 8px 0 12px; text-align: center; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--trait); border-radius: 6px; }
+  figcaption { font-size: 8.8pt; color: var(--gris); margin-top: 4px; }
+  .chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
+  .chiffre { background: var(--fond); border-radius: 6px; padding: 8px 10px; }
+  .chiffre b { display: block; font-size: 15pt; color: var(--accent); line-height: 1.15; }
+  .chiffre span { font-size: 8.6pt; color: var(--gris); }
+  .note { font-size: 9pt; color: var(--gris); }
+</style>
+
+</head>
+<body>
+
+<div class="entete">
+  <h1>Note de cadrage · Mini-projet ERP Programming</h1>
+  <p class="sous-titre">Étude et optimisation de la gestion de la maintenance industrielle dans l'ERP Odoo par l'intégration de fonctionnalités prédictives</p>
+</div>
+
+<div class="meta">
+  <div><b>Matière :</b> ERP Programming</div>
+  <div><b>Étudiant :</b> Ayoub Gaouet · 3<sup>e</sup> année, cycle ingénieur</div>
+  <div><b>Séance de suivi :</b> S11</div>
+  <div><b>Date :</b> 4 décembre 2026</div>
+</div>
+
+<div class="resume">
+  <b>En résumé.</b> Cette note fixe le cadre du projet : le processus de maintenance étudié, ses acteurs,
+  le fonctionnement actuel et ses irritants, le fonctionnement visé dans Odoo, les indicateurs qui mesureront
+  le résultat et le périmètre de chaque séance restante. Elle sert de référence pour la suite et constitue le
+  chapitre 1 du rapport final.
+</div>
+
+<h2>1. Contexte et objectif</h2>
+<p>L'entreprise étudiée est une PME industrielle de <b>20 machines</b> : 5 presses, 5 compresseurs,
+5 convoyeurs et 5 pompes. Deux équipes assurent la maintenance : l'équipe mécanique (presses et
+compresseurs) et l'équipe électrique (convoyeurs et pompes). La maintenance y est surtout corrective :
+on intervient après la panne, à partir d'appels téléphoniques et de fiches papier.</p>
+<p><b>Problématique.</b> Comment intégrer une démarche prédictive dans le processus de maintenance d'Odoo, pour
+détecter les dérives avant la panne et les transformer en interventions planifiées, suivies et mesurées, sans
+modifier le code standard d'Odoo ?</p>
+<p><b>Objectif.</b> Paramétrer le standard d'Odoo 17 Community (Maintenance, Inventaire, Achats) et l'étendre par le
+module <code>predimaint</code> : état de santé des équipements, seuils capteurs, alertes reçues de la chaîne
+Big Data, demandes prédictives, indicateurs.</p>
+
+<h2>2. Acteurs</h2>
+<table>
+  <thead><tr><th style="width:26%">Acteur</th><th>Rôle dans le processus</th><th style="width:30%">Profil Odoo prévu</th></tr></thead>
+  <tr><td>Opérateur de production</td><td>Signale un problème sur sa machine</td><td>Déclaration de demandes seulement</td></tr>
+  <tr><td>Technicien de maintenance</td><td>Diagnostique, intervient, consigne pièces et temps passé</td><td>Technicien (demandes de son équipe)</td></tr>
+  <tr><td>Responsable maintenance</td><td>Priorise, planifie, valide les alertes, suit les indicateurs</td><td>Responsable maintenance</td></tr>
+  <tr><td>Magasinier / acheteur</td><td>Fournit les pièces détachées, réapprovisionne</td><td>Utilisateur Inventaire et Achats</td></tr>
+  <tr><td>Directeur de production</td><td>Consulte la disponibilité des machines</td><td>Lecture seule</td></tr>
+  <tr><td>Système PrediMaint</td><td>Envoie les alertes détectées sur les mesures</td><td>Utilisateur technique dédié à l'API</td></tr>
+</table>
+
+<h2>3. Processus actuel (AS-IS) et irritants</h2>
+<table>
+  <thead><tr><th style="width:50%">Processus actuel</th><th>Irritant</th></tr></thead>
+  <tr><td>1. L'opérateur constate un bruit, une surchauffe ou un arrêt.</td><td><b>Détection tardive</b> : la panne est découverte à l'arrêt, jamais pendant la dérive.</td></tr>
+  <tr><td>2. Il prévient le responsable par téléphone ou de vive voix.</td><td><b>Ressaisies</b> : l'information passe par l'oral, le papier puis le tableur.</td></tr>
+  <tr><td>3. Le responsable note la demande sur papier ou dans un tableur et affecte un technicien.</td><td><b>Aucune visibilité</b> : pas d'historique par machine, donc ni MTBF, ni MTTR, ni disponibilité.</td></tr>
+  <tr><td>4. Le technicien cherche la pièce au magasin ; si elle manque, commande en urgence.</td><td><b>Pièces indisponibles</b> : les ruptures allongent l'arrêt.</td></tr>
+  <tr><td>5. La fiche papier est classée ; le temps d'arrêt est rarement mesuré.</td><td><b>Préventif fixe</b> : quand il existe, il suit un calendrier et non l'état réel de la machine.</td></tr>
+</table>
+
+<h2>4. Processus cible (TO-BE) dans Odoo</h2>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:47%">Étape</th><th>Où dans Odoo</th></tr></thead>
+  <tr><td>1</td><td>La chaîne Big Data détecte un dépassement de seuil et envoie une alerte.</td><td>API XML-RPC : <code>predimaint.alert.create_from_api</code></td></tr>
+  <tr><td>2</td><td>Une alerte critique crée une demande <i>prédictive</i>, affectée à l'équipe de la machine, sans doublon.</td><td>Maintenance › Demandes (type « Prédictive »)</td></tr>
+  <tr><td>3</td><td>Le responsable valide l'alerte ou la classe en fausse alerte, puis planifie.</td><td>Maintenance › PrediMaint › Alertes</td></tr>
+  <tr><td>4</td><td>Le technicien intervient et consigne pièces et temps passé.</td><td>Demande d'intervention</td></tr>
+  <tr><td>5</td><td>La consommation de pièces met à jour le stock ; sous le minimum, une demande d'achat est créée.</td><td>Inventaire, règles de réapprovisionnement, Achats</td></tr>
+  <tr><td>6</td><td>Chaque nuit, le score de santé, le MTBF et la disponibilité reviennent dans Odoo.</td><td>Fiche équipement › onglet « Santé »</td></tr>
+</table>
+<p class="note">Règle d'IA responsable : la plateforme propose, elle ne décide pas. Aucune intervention n'est planifiée
+automatiquement ; chaque alerte est validée ou rejetée par le responsable maintenance.</p>
+
+<h2>5. Indicateurs de performance (KPI)</h2>
+<table>
+  <thead><tr><th style="width:22%">KPI</th><th>Définition</th><th style="width:20%">Source</th><th style="width:20%">Objectif</th></tr></thead>
+  <tr><td>MTTR</td><td>Temps moyen de réparation</td><td>Odoo (durée des demandes)</td><td>En baisse</td></tr>
+  <tr><td>MTBF</td><td>Temps moyen entre deux pannes</td><td>Odoo et Spark</td><td>En hausse</td></tr>
+  <tr><td>Disponibilité</td><td>Temps de marche / temps d'ouverture</td><td>Spark, affichée dans Odoo</td><td>En hausse</td></tr>
+  <tr><td>Part préventive</td><td>Demandes préventives ou prédictives / total</td><td>Odoo</td><td>Supérieure à la part corrective</td></tr>
+  <tr><td>Fausses alertes</td><td>Alertes classées « Fausse alerte » / total</td><td>Odoo</td><td>En baisse</td></tr>
+  <tr><td>Délai de détection</td><td>De l'anomalie à la demande dans Odoo</td><td>Mesure de bout en bout</td><td>Moins de 10 s</td></tr>
+  <tr><td>Pièces remplacées</td><td>Pièces consommées par machine et par mois</td><td>Odoo (Inventaire)</td><td>En baisse</td></tr>
+</table>
+<p class="note">Valeurs de référence (AS-IS) : elles seront calculées en S17 sur l'historique importé (jeu public Azure
+Predictive Maintenance, 243 pannes et 671 interventions sur 2015 pour nos 20 machines). Les cibles chiffrées seront
+fixées à partir de ces valeurs, et non inventées à l'avance.</p>
+
+<h2>6. Périmètre</h2>
+<table>
+  <thead><tr><th style="width:50%">Dans le périmètre</th><th>Hors périmètre</th></tr></thead>
+  <tr><td>
+    <ul>
+      <li>Maintenance : équipements, équipes, demandes (corrective, préventive, prédictive)</li>
+      <li>Inventaire : pièces détachées, stock minimum, réapprovisionnement</li>
+      <li>Achats : fournisseurs, demandes d'achat de pièces</li>
+      <li>Module <code>predimaint</code> : santé, seuils, alertes, API, vues, rapport PDF, relance automatique, sécurité</li>
+    </ul>
+  </td><td>
+    <ul>
+      <li>Modification du code standard d'Odoo (interdite : tout passe par héritage)</li>
+      <li>Comptabilité, paie, ressources humaines</li>
+      <li>Capteurs physiques (remplacés par un simulateur et un jeu public)</li>
+      <li>Planification automatique des interventions (décision humaine)</li>
+    </ul>
+  </td></tr>
+</table>
+
+<h2>7. État d'avancement et planning des séances restantes</h2>
+<table class="long">
+  <thead><tr><th style="width:11%">Séance</th><th style="width:15%">Date</th><th>Contenu</th><th style="width:12%">État</th></tr></thead>
+  <tr><td>S8–S9</td><td>06–07/11</td><td>Module <code>predimaint</code> : modèles, API, vues, droits, 20 équipements, 19 seuils, 17 tests</td><td><span class="etat fait">Fait</span></td></tr>
+  <tr><td>S11</td><td>04/12</td><td>Note de cadrage (ce document) ; Achats, 30 pièces détachées, fournisseurs, stock minimum</td><td><span class="etat partiel">En cours</span></td></tr>
+  <tr><td>S12</td><td>05/12</td><td>Kanban des équipements coloré par état ; graphique et pivot des alertes</td><td><span class="etat afaire">À faire</span></td></tr>
+  <tr><td>S13</td><td>05/12</td><td>Rapport QWeb « Fiche santé équipement » en PDF</td><td><span class="etat afaire">À faire</span></td></tr>
+  <tr><td>S14</td><td>12/12</td><td>Relance automatique (<code>ir.cron</code>) d'une alerte critique non traitée sous 2 h</td><td><span class="etat afaire">À faire</span></td></tr>
+  <tr><td>S15</td><td>12/12</td><td>Groupes d'utilisateurs et règle d'accès par équipe</td><td><span class="etat afaire">À faire</span></td></tr>
+  <tr><td>S16</td><td>16/12</td><td>Pièces consommées, stock et réapprovisionnement</td><td><span class="etat afaire">À faire</span></td></tr>
+  <tr><td>S17</td><td>24/12</td><td>Import de l'historique et calcul des KPI</td><td><span class="etat afaire">À faire</span></td></tr>
+  <tr><td>S18–S21</td><td>26/12</td><td>Intégration Big Data, recette, rapport, déploiement</td><td><span class="etat afaire">À faire</span></td></tr>
+</table>
+
+<h2>8. Risques et parades</h2>
+<table>
+  <thead><tr><th style="width:38%">Risque</th><th>Parade</th></tr></thead>
+  <tr><td>Une mise à jour d'Odoo écrase les ajouts</td><td>Aucune modification du standard : héritage (<code>_inherit</code>, <code>inherit_id</code>) dans un module séparé.</td></tr>
+  <tr><td>Doublons de demandes quand une machine envoie des dizaines d'alertes</td><td>Rattachement à la demande ouverte de l'équipement (déjà réalisé et testé).</td></tr>
+  <tr><td>Trop de fausses alertes</td><td>Validation humaine et indicateur du taux de fausses alertes pour ajuster les seuils.</td></tr>
+  <tr><td>Mot de passe publié dans le dépôt Git</td><td>Configuration réelle exclue de Git ; seul un modèle sans mot de passe est versionné.</td></tr>
+  <tr><td>Panne de l'environnement le jour de la démonstration</td><td>Base de démonstration prête, scénario répété, vidéo de secours.</td></tr>
+</table>
+
+</body>
+</html>
