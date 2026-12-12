@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Séance S13 : rapport QWeb « Fiche santé équipement » (PDF).
+         Bouton Imprimer du formulaire équipement, ou depuis la liste (plusieurs machines). -->
+    <record id="action_report_equipment_health" model="ir.actions.report">
+        <field name="name">Fiche santé équipement</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">predimaint.report_equipment_health</field>
+        <field name="report_file">predimaint.report_equipment_health</field>
+        <field name="print_report_name">'Fiche santé - %s' % (object.sensor_ref or object.name)</field>
+        <field name="binding_model_id" ref="maintenance.model_maintenance_equipment"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_equipment_health_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.env.user.lang)"/>
+            <t t-set="couleur" t-value="{'normal': '#1E7B45', 'surveillance': '#B7791F', 'critique': '#C0392B'}.get(o.health_state, '#52606D')"/>
+            <div class="page">
+                <h2 class="mb-1">Fiche santé : <span t-field="o.name"/></h2>
+                <p class="text-muted mb-3">
+                    Identifiant capteur <strong t-field="o.sensor_ref"/>
+                    · Catégorie <span t-field="o.category_id"/>
+                    · Équipe <span t-field="o.maintenance_team_id"/>
+                    <t t-if="o.serial_no"> · N° de série <span t-field="o.serial_no"/></t>
+                </p>
+
+                <!-- Bloc état de santé -->
+                <table class="table table-sm table-borderless mb-3" style="border: 2px solid #E4DCE2;">
+                    <tr>
+                        <td class="text-center" style="width: 33%;">
+                            <div class="text-muted small">Score de santé</div>
+                            <div t-attf-style="font-size: 26pt; font-weight: bold; color: {{couleur}};">
+                                <t t-esc="round(o.health_score)"/> <small style="font-size: 12pt;">/ 100</small>
+                            </div>
+                        </td>
+                        <td class="text-center" style="width: 33%;">
+                            <div class="text-muted small">État</div>
+                            <div t-attf-style="font-size: 18pt; font-weight: bold; color: {{couleur}};">
+                                <span t-field="o.health_state"/>
+                            </div>
+                        </td>
+                        <td class="text-center" style="width: 34%;">
+                            <div class="text-muted small">Dernière mesure</div>
+                            <div style="font-size: 12pt;">
+                                <span t-if="o.last_measure_date" t-field="o.last_measure_date"/>
+                                <span t-else="">aucune</span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Indicateurs -->
+                <h5>Indicateurs</h5>
+                <table class="table table-sm mb-3">
+                    <thead><tr><th>MTBF capteurs (h)</th><th>Disponibilité (%)</th><th>Alertes reçues</th><th>Demandes ouvertes</th></tr></thead>
+                    <tbody><tr>
+                        <td><span t-field="o.pm_mtbf_hours"/></td>
+                        <td><span t-field="o.availability_rate"/></td>
+                        <td><span t-field="o.alert_count"/></td>
+                        <td><t t-esc="len(o.maintenance_ids.filtered(lambda r: not r.stage_id.done and not r.archive))"/></td>
+                    </tr></tbody>
+                </table>
+
+                <!-- Seuils de la catégorie -->
+                <h5>Seuils applicables</h5>
+                <table class="table table-sm mb-3">
+                    <thead><tr><th>Grandeur</th><th class="text-end">Seuil d'alerte</th><th class="text-end">Seuil critique</th><th>Unité</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="o.threshold_ids" t-as="s">
+                            <td><span t-field="s.measure_type"/></td>
+                            <td class="text-end"><span t-field="s.alert_threshold"/></td>
+                            <td class="text-end"><span t-field="s.critical_threshold"/></td>
+                            <td><span t-field="s.unit"/></td>
+                        </tr>
+                        <tr t-if="not o.threshold_ids"><td colspan="4" class="text-muted">Aucun seuil défini pour cette catégorie.</td></tr>
+                    </tbody>
+                </table>
+
+                <!-- 10 dernières alertes -->
+                <h5>Dernières alertes</h5>
+                <t t-set="alertes" t-value="o.alert_ids.sorted('alert_date', reverse=True)[:10]"/>
+                <table class="table table-sm mb-3">
+                    <thead><tr><th>Référence</th><th>Date</th><th>Grandeur</th><th class="text-end">Valeur</th><th>Gravité</th><th>État</th><th>Demande</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="alertes" t-as="a">
+                            <td><span t-field="a.name"/></td>
+                            <td><span t-field="a.alert_date" t-options="{'widget': 'date'}"/></td>
+                            <td><span t-field="a.measure_type"/></td>
+                            <td class="text-end"><span t-field="a.value"/> <span t-field="a.unit"/></td>
+                            <td t-attf-style="color: {{'#C0392B' if a.severity == 'critique' else '#B7791F'}}; font-weight: bold;"><span t-field="a.severity"/></td>
+                            <td><span t-field="a.state"/></td>
+                            <td><span t-field="a.request_id"/></td>
+                        </tr>
+                        <tr t-if="not alertes"><td colspan="7" class="text-muted">Aucune alerte reçue.</td></tr>
+                    </tbody>
+                </table>
+
+                <p class="small text-muted mt-4">
+                    Score calculé par la chaîne Big Data. Les décisions d'intervention restent prises
+                    par le responsable maintenance.
+                </p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_equipment_health">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="predimaint.report_equipment_health_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

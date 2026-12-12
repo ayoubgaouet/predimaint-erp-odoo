@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'PrediMaint - Maintenance prédictive',
-    'version': '17.0.1.2.0',
+    'version': '17.0.1.3.0',
     'summary': "Score de santé des équipements, seuils capteurs et alertes "
                "prédictives reçues de la chaîne Big Data",
     'description': """
@@ -32,6 +32,7 @@ Extension du module Maintenance d'Odoo 17 :
         'views/menus.xml',
         'data/predimaint_data.xml',
         'data/predimaint_pieces_data.xml',
+        'reports/equipment_health_report.xml',
     ],
     'installable': True,
     'application': False,

@@ -146,3 +146,27 @@ Kanban des équipements coloré par état de santé ; graphique et tableau crois
 ### Prochaine étape
 
 Rapport QWeb « Fiche santé équipement », puis escalade automatique (`ir.cron`) des alertes critiques non traitées.
+
+---
+
+## Séance S13 : 12/12/2026 · Rapport QWeb « Fiche santé équipement »
+
+### Ce qui est réalisé
+
+| Élément | Détail |
+| --- | --- |
+| Rapport PDF | `reports/equipment_health_report.xml` : action `ir.actions.report` (qweb-pdf) liée au modèle équipement, donc disponible dans le menu **Imprimer** du formulaire et de la liste (plusieurs machines à la fois). Nom du fichier : « Fiche santé - COMP-04 ». |
+| Contenu | En-tête de la société (`web.external_layout`) ; identifiant capteur, catégorie, équipe, numéro de série ; score de santé et état en couleur (vert, orange, rouge) ; dernière mesure ; MTBF, disponibilité, nombre d'alertes, demandes ouvertes ; seuils de la catégorie ; 10 dernières alertes avec gravité, état et demande liée. |
+| Exemple | `docs/rapport/Exemple_fiche_sante_COMP-04.pdf`, généré par Odoo (wkhtmltopdf). |
+| Tests | 1 test ajouté (le rendu contient le nom, l'identifiant, l'état, la gravité et les seuils) : **22 tests, 0 échec, 0 erreur**. Module en version `17.0.1.3.0`. |
+
+### Difficultés et corrections
+
+| Problème | Correction |
+| --- | --- |
+| Le test ne peut pas dépendre de wkhtmltopdf (outil externe). | Le test vérifie le rendu HTML (`_render_qweb_html`) ; le PDF est vérifié à la main dans Odoo. |
+| La couleur de l'état doit suivre la même règle que le kanban. | Une seule table de correspondance état → couleur dans le modèle QWeb (`t-set`). |
+
+### Prochaine étape
+
+Escalade automatique (`ir.cron`) des alertes critiques non traitées sous 2 h, puis groupes de sécurité.

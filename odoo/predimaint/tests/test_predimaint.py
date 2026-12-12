@@ -266,3 +266,19 @@ class TestPredimaint(TransactionCase):
         views = self.Alert.get_views([(False, 'graph'), (False, 'pivot')])
         self.assertIn('equipment_id', views['views']['graph']['arch'])
         self.assertIn('alert_date', views['views']['pivot']['arch'])
+
+    # ------------------------------------------------------------------
+    # Séance S13 : rapport QWeb « Fiche santé équipement »
+    # ------------------------------------------------------------------
+    def test_health_report(self):
+        """La fiche santé contient le score, l'état, les seuils et les alertes."""
+        self.Alert.create_from_api({
+            'sensor_ref': 'TEST-01', 'measure_type': 'temperature', 'value': 65.0})
+        html, _fmt = self.env['ir.actions.report']._render_qweb_html(
+            'predimaint.report_equipment_health', self.equipment.ids)
+        html = html.decode()
+        self.assertIn('Machine test', html)
+        self.assertIn('TEST-01', html)
+        self.assertIn('Normal', html)
+        self.assertIn('Surveillance', html)   # gravité de l'alerte reçue
+        self.assertIn('°C', html)             # seuil de la catégorie
