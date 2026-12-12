@@ -115,10 +115,44 @@
         </field>
     </record>
 
+    <!-- Séance S12 : analyse des alertes -->
+    <record id="predimaint_alert_view_graph" model="ir.ui.view">
+        <field name="name">predimaint.alert.graph</field>
+        <field name="model">predimaint.alert</field>
+        <field name="arch" type="xml">
+            <graph string="Alertes par équipement" type="bar" stacked="1" sample="1">
+                <field name="equipment_id"/>
+                <field name="severity"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="predimaint_alert_view_pivot" model="ir.ui.view">
+        <field name="name">predimaint.alert.pivot</field>
+        <field name="model">predimaint.alert</field>
+        <field name="arch" type="xml">
+            <pivot string="Alertes par équipement et par mois" sample="1">
+                <field name="equipment_id" type="row"/>
+                <field name="alert_date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="predimaint_alert_action_analysis" model="ir.actions.act_window">
+        <field name="name">Analyse des alertes</field>
+        <field name="res_model">predimaint.alert</field>
+        <field name="view_mode">graph,pivot,tree,form</field>
+        <field name="search_view_id" ref="predimaint_alert_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aucune alerte à analyser</p>
+            <p>Nombre d'alertes par équipement, par gravité et par mois.</p>
+        </field>
+    </record>
+
     <record id="predimaint_alert_action" model="ir.actions.act_window">
         <field name="name">Alertes</field>
         <field name="res_model">predimaint.alert</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,form,graph,pivot</field>
         <field name="search_view_id" ref="predimaint_alert_view_search"/>
         <field name="context">{'search_default_filter_new': 1}</field>
         <field name="help" type="html">

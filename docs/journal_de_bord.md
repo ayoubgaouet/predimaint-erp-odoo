@@ -120,3 +120,29 @@ et POMPE-05 (66) en Surveillance ; les 16 autres en Normal.
 ### Prochaine étape (S12, samedi 05/12)
 
 Kanban des équipements coloré par état de santé ; graphique et tableau croisé des alertes.
+
+---
+
+## Séance S12 : 12/12/2026 · Vues d'analyse
+
+### Ce qui est réalisé
+
+| Élément | Détail |
+| --- | --- |
+| Kanban des équipements | Héritage de `maintenance.hr_equipment_view_kanban` : carte verte (normal), orange (surveillance) ou rouge (critique), badge d'état et score de santé sur 100. En vue groupée, la barre de progression compte les machines par état. |
+| Recherche des équipements | Filtres « Santé : normal / surveillance / critique » et regroupement par état de santé. |
+| Analyse des alertes | Nouveau menu Maintenance › PrediMaint › Analyse des alertes : graphique en barres empilées (alertes par équipement et par gravité) et tableau croisé (équipements × mois). Les deux vues sont aussi disponibles depuis le menu Alertes. |
+| Demandes de l'équipe | L'action standard du tableau de bord Maintenance filtrait `maintenance_type in ['preventive', 'corrective']` : les demandes prédictives n'apparaissaient pas. Le module redéfinit seulement le domaine de cette action (le fichier du module Maintenance n'est pas modifié). |
+| Alertes de test | `scripts/envoyer_alertes_test.py` : 14 alertes **simulées** (octobre à décembre), envoyées par `create_from_api` comme le fera le connecteur. 2 sont critiques et ont créé 2 demandes prédictives. |
+| Tests | 2 tests ajoutés (demande prédictive visible dans l'action de l'équipe ; vues kanban, graphique et pivot) : **21 tests, 0 échec, 0 erreur**. Module en version `17.0.1.2.0`, mise à jour de la base `predimaint` sans avertissement. |
+
+### Difficultés et corrections
+
+| Problème | Correction |
+| --- | --- |
+| La couleur standard des cartes vient d'un champ `color` choisi à la main. | Remplacement de l'attribut `t-attf-class` de la carte par héritage : la couleur dépend de `health_state`. |
+| Le domaine de l'action d'équipe est écrit dans le module Maintenance. | Redéfinition du seul champ `domain` de l'enregistrement `maintenance.hr_equipment_todo_request_action_from_dashboard` depuis notre module. |
+
+### Prochaine étape
+
+Rapport QWeb « Fiche santé équipement », puis escalade automatique (`ir.cron`) des alertes critiques non traitées.

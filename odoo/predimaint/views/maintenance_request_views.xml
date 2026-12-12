@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Séance S12 : l'action standard « demandes d'une équipe » (tableau de bord Maintenance)
+         ne garde que les types corrective et préventive : les demandes prédictives n'y
+         apparaissaient pas. Notre module redéfinit seulement le domaine de cette action ;
+         le fichier du module Maintenance n'est pas modifié. -->
+    <record id="maintenance.hr_equipment_todo_request_action_from_dashboard" model="ir.actions.act_window">
+        <field name="domain">[('maintenance_team_id', '=', active_id), ('maintenance_type', 'in', context.get('maintenance_type', ['preventive', 'corrective', 'predictive']))]</field>
+    </record>
+
     <!-- Formulaire des demandes : on affiche l'alerte d'origine sous le type de maintenance -->
     <record id="maintenance_request_view_form_inherit_predimaint" model="ir.ui.view">
         <field name="name">maintenance.request.form.inherit.predimaint</field>

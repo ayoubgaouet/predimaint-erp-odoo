@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'PrediMaint - Maintenance prédictive',
-    'version': '17.0.1.1.0',
+    'version': '17.0.1.2.0',
     'summary': "Score de santé des équipements, seuils capteurs et alertes "
                "prédictives reçues de la chaîne Big Data",
     'description': """

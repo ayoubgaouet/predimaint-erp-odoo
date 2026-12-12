@@ -67,6 +67,51 @@
         </field>
     </record>
 
+    <!-- Séance S12 : kanban des équipements coloré par état de santé.
+         Bande de gauche : verte (normal), orange (surveillance), rouge (critique).
+         En vue groupée, la barre de progression compte les machines par état. -->
+    <record id="maintenance_equipment_view_kanban_inherit_predimaint" model="ir.ui.view">
+        <field name="name">maintenance.equipment.kanban.inherit.predimaint</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//progressbar" position="replace">
+                <field name="health_score"/>
+                <field name="health_state"/>
+                <progressbar field="health_state"
+                             colors='{"normal": "success", "surveillance": "warning", "critique": "danger"}'/>
+            </xpath>
+            <!-- Couleur de la carte : 10 = vert, 2 = orange, 1 = rouge (palette Odoo) -->
+            <xpath expr="//t[@t-name='kanban-box']/div" position="attributes">
+                <attribute name="t-attf-class">{{!selection_mode ? 'oe_kanban_color_' + (record.health_state.raw_value == 'critique' ? 1 : record.health_state.raw_value == 'surveillance' ? 2 : 10) : ''}} oe_kanban_card oe_kanban_global_click</attribute>
+            </xpath>
+            <xpath expr="//div[hasclass('o_kanban_record_body')]" position="inside">
+                <div class="mt-1">
+                    <span t-attf-class="badge rounded-pill {{record.health_state.raw_value == 'critique' ? 'text-bg-danger' : record.health_state.raw_value == 'surveillance' ? 'text-bg-warning' : 'text-bg-success'}}">
+                        <field name="health_state"/>
+                    </span>
+                    <span class="ms-2">Santé : <b><t t-esc="Math.round(record.health_score.raw_value)"/></b> / 100</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Filtres par état de santé dans la recherche des équipements -->
+    <record id="maintenance_equipment_view_search_inherit_predimaint" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.inherit.predimaint</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="filter_health_normal" string="Santé : normal" domain="[('health_state', '=', 'normal')]"/>
+                <filter name="filter_health_watch" string="Santé : surveillance" domain="[('health_state', '=', 'surveillance')]"/>
+                <filter name="filter_health_critical" string="Santé : critique" domain="[('health_state', '=', 'critique')]"/>
+                <filter name="group_health_state" string="État de santé" context="{'group_by': 'health_state'}"/>
+            </xpath>
+        </field>
+    </record>
+
     <!-- Liste des équipements : identifiant capteur, score et état en couleur -->
     <record id="maintenance_equipment_view_tree_inherit_predimaint" model="ir.ui.view">
         <field name="name">maintenance.equipment.tree.inherit.predimaint</field>

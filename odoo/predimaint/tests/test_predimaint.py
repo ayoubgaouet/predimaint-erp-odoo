@@ -6,6 +6,7 @@ la base de test reste donc propre d'un test à l'autre.
 """
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install', 'predimaint')
@@ -244,3 +245,24 @@ class TestPredimaint(TransactionCase):
         self.env['product.product']._predimaint_set_initial_stock(
             {'predimaint.piece_roul_6205': 8})
         self.assertEqual(part.qty_available, before)
+
+    # ------------------------------------------------------------------
+    # Séance S12 : vues d'analyse et action de l'équipe
+    # ------------------------------------------------------------------
+    def test_team_action_shows_predictive_requests(self):
+        """Le tableau de bord d'une équipe affiche aussi les demandes prédictives."""
+        alert = self.Alert.create_from_api({
+            'sensor_ref': 'TEST-01', 'measure_type': 'temperature', 'value': 80.0})
+        request = self.env['maintenance.request'].browse(alert['request_id'])
+        self.assertEqual(request.maintenance_type, 'predictive')
+        action = self.env.ref('maintenance.hr_equipment_todo_request_action_from_dashboard')
+        domain = safe_eval(action.domain, {'active_id': self.team.id, 'context': {}})
+        self.assertIn(request, self.env['maintenance.request'].search(domain))
+
+    def test_analysis_views(self):
+        """Kanban coloré par état, graphique et tableau croisé des alertes."""
+        kanban = self.env['maintenance.equipment'].get_views([(False, 'kanban')])
+        self.assertIn('health_state', kanban['views']['kanban']['arch'])
+        views = self.Alert.get_views([(False, 'graph'), (False, 'pivot')])
+        self.assertIn('equipment_id', views['views']['graph']['arch'])
+        self.assertIn('alert_date', views['views']['pivot']['arch'])

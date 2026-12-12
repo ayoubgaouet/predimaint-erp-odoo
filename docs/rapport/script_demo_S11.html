@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Script de démonstration – Mini-projet ERP – S11</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 17mm 15mm;
+          @bottom-center { content: "Script de démonstration S11 · page " counter(page) " / " counter(pages);
+                           font: 8.5pt "Segoe UI", Arial, sans-serif; color: #7B8794; } }
+  :root { --accent: #714B67; --encre: #1F2933; --gris: #52606D; --trait: #E4DCE2; --fond: #F7F3F6; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.3pt; line-height: 1.42;
+         color: var(--encre); margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 3px; line-height: 1.2; }
+  h2 { font-size: 12.5pt; color: var(--accent); margin: 16px 0 6px; padding-bottom: 3px;
+       border-bottom: 2px solid var(--trait); break-after: avoid; }
+  p { margin: 0 0 6px; }
+  ul, ol { margin: 0 0 6px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, monospace; font-size: 8.9pt; background: #F1ECF0; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Consolas, monospace; font-size: 8pt; background: #F6F4F6; border: 1px solid var(--trait);
+        border-radius: 5px; padding: 7px 9px; white-space: pre-wrap; word-break: break-all; margin: 4px 0 8px; }
+  .entete { border-left: 5px solid var(--accent); padding: 3px 0 3px 13px; margin-bottom: 10px; }
+  .sous-titre { color: var(--gris); font-size: 10.3pt; margin: 2px 0 0; }
+  .etape { border: 1px solid var(--trait); border-radius: 7px; padding: 8px 12px 6px; margin: 0 0 10px; break-inside: avoid; }
+  .etape h3 { margin: 0 0 6px; font-size: 11pt; }
+  .etape h3 .duree { float: right; font-size: 8.6pt; font-weight: 600; color: var(--gris); }
+  .nav { background: var(--fond); border-radius: 5px; padding: 5px 9px; margin: 0 0 6px; font-size: 9.6pt; }
+  .nav b { color: var(--accent); }
+  .dire { border-left: 3px solid #E0B84C; background: #FFFBEA; padding: 4px 10px; margin: 4px 0 6px; font-style: italic; }
+  .chemin { font-weight: 600; }
+  .attention { font-size: 9.2pt; color: #8A3B12; }
+  .fort { border-color: var(--accent); border-width: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9.3pt; }
+  th { background: var(--fond); text-align: left; font-weight: 600; color: var(--gris);
+       border-bottom: 1.5px solid var(--trait); padding: 4px 7px; }
+  td { border-bottom: 1px solid var(--trait); padding: 4px 7px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  .check li { list-style: "☐  "; }
+</style>
+</head>
+<body>
+
+<div class="entete">
+  <h1>Script de démonstration · séance S11</h1>
+  <p class="sous-titre">Mini-projet ERP Programming · PrediMaint · Ayoub Gaouet · durée visée : 10 minutes</p>
+</div>
+
+<h2>Avant la séance</h2>
+<ul class="check">
+  <li>Lancer Odoo (PowerShell ou PyCharm) :
+<pre>&amp; "C:\Program Files\Odoo 17.0.20260930\python\python.exe" "C:\Program Files\Odoo 17.0.20260930\server\odoo-bin" -c "D:\3GL Alt\mini projet big data et erp\Mini Projet ERP\config\odoo.conf" -d predimaint</pre></li>
+  <li>Ouvrir <code>http://localhost:8070/web</code>, se connecter, base <b>predimaint</b>.</li>
+  <li>Ouvrir le PDF <code>docs/rapport/Note_de_cadrage_ERP_S11.pdf</code>.</li>
+  <li>Ouvrir le dépôt GitHub <code>github.com/ayoubgaouet/predimaint-erp-odoo</code>.</li>
+</ul>
+
+<h2>Introduction</h2>
+<p class="dire">Madame, hier j'ai envoyé deux choses : la note de cadrage du projet, et l'ajout des achats avec les pièces détachées dans mon module Odoo. Je vous les présente dans cet ordre.</p>
+
+<div class="etape">
+  <h3>1. La note de cadrage <span class="duree">2 min</span></h3>
+  <div class="nav"><b>Où :</b> le PDF de la note de cadrage, page par page.</div>
+  <p class="dire">L'entreprise est une PME de 20 machines : presses, compresseurs, convoyeurs et pompes, avec deux équipes de maintenance.</p>
+  <p class="dire">Aujourd'hui, on découvre la panne quand la machine s'arrête. Le technicien attend parfois la pièce, et rien n'est mesuré.</p>
+  <p class="dire">Demain, une alerte arrive de la chaîne Big Data. Odoo crée une demande prédictive, le responsable la valide, et la pièce est déjà en stock.</p>
+  <p class="dire">Je mesure le résultat avec le MTTR, le MTBF et la disponibilité. Les valeurs de départ sont calculées sur un vrai historique de 2015 : rien n'est inventé.</p>
+</div>
+
+<div class="etape">
+  <h3>2. Le module installé <span class="duree">1 min</span></h3>
+  <div class="nav"><b>Où :</b> <span class="chemin">Applications</span> › enlever le filtre « Applications » › rechercher <code>predimaint</code>. Puis <span class="chemin">Maintenance › PrediMaint</span> (menus Alertes et Seuils capteurs).</div>
+  <p class="dire">Voici mon module PrediMaint. Il ajoute un menu dans Maintenance, et il dépend maintenant aussi des modules Achats et Inventaire.</p>
+  <p class="dire">Je n'ai modifié aucun module standard : j'ajoute tout par héritage.</p>
+</div>
+
+<div class="etape">
+  <h3>3. Les fournisseurs <span class="duree">1 min</span></h3>
+  <div class="nav"><b>Où :</b> <span class="chemin">Achats › Commandes › Fournisseurs</span></div>
+  <p class="dire">J'ai créé 5 fournisseurs fictifs, un par famille de pièces : transmission, hydraulique, air comprimé, électrique et pompes. Chacun a son délai de livraison.</p>
+</div>
+
+<div class="etape">
+  <h3>4. Les 30 pièces détachées <span class="duree">2 min</span></h3>
+  <div class="nav"><b>Où :</b> <span class="chemin">Inventaire › Produits › Produits</span> › rechercher <code>6205</code> › ouvrir <b>Roulement à billes 6205-2RS</b>.</div>
+  <ul>
+    <li>En haut : <b>Peut être acheté</b> coché, <b>Peut être vendu</b> décoché.
+      <p class="dire">C'est une pièce pour l'usine : on l'achète, on ne la vend pas.</p></li>
+    <li>Onglet <b>Informations générales</b> : type « Produit stockable ».</li>
+    <li>Onglet <b>Achats</b> : fournisseur Roulements et Transmission Cap Bon, prix 18,50, délai 3 jours.
+      <p class="dire">Chaque pièce connaît son fournisseur, son prix et son délai.</p></li>
+    <li>Onglet <b>Inventaire</b> : la route <b>Acheter</b> est cochée.</li>
+    <li>Boutons en haut : <b>Disponible 8</b> et <b>Min 4 / Max 12</b>.</li>
+  </ul>
+</div>
+
+<div class="etape">
+  <h3>5. Le stock minimum <span class="duree">1 min</span></h3>
+  <div class="nav"><b>Où :</b> <span class="chemin">Inventaire › Configuration › Règles de réapprovisionnement</span> (30 lignes).</div>
+  <p class="dire">Chaque pièce a un minimum et un maximum. Si le stock passe sous le minimum, Odoo propose d'acheter jusqu'au maximum. Au départ, j'ai 106 pièces en stock et aucune n'est sous le minimum.</p>
+</div>
+
+<div class="etape fort">
+  <h3>6. Démonstration en direct ⭐ <span class="duree">2 min</span></h3>
+  <ol>
+    <li>Sur la fiche du roulement 6205, cliquer <b>Mettre la quantité à jour</b>. Dans <b>Quantité comptée</b>, mettre <b>2</b>, puis <b>Appliquer</b>.
+      <p class="dire">Imaginons qu'on a utilisé 6 roulements pour des réparations. Il en reste 2, c'est sous le minimum de 4.</p></li>
+    <li>Aller dans <span class="chemin">Inventaire › Opérations › Approvisionnement › Réassort</span>. Le roulement apparaît, avec <b>10</b> à commander.</li>
+    <li>Cliquer <b>Commander une fois</b> sur sa ligne.</li>
+    <li>Aller dans <span class="chemin">Achats › Commandes › Demandes de prix</span> et ouvrir la nouvelle demande.
+      <p class="dire">Odoo a créé tout seul la demande de prix, avec le bon fournisseur et le bon prix. Je n'ai écrit aucun code pour cela : c'est le standard, j'ai seulement bien configuré les données.</p></li>
+  </ol>
+  <p class="attention">Cette démo modifie la base : le stock passe à 2 et une demande de prix est créée. Ensuite, on peut annuler la demande (bouton Annuler).</p>
+</div>
+
+<div class="etape">
+  <h3>7. Le code et les tests <span class="duree">1 min</span></h3>
+  <div class="nav"><b>Où :</b> GitHub › les commits du 04/12, puis les fichiers <code>odoo/predimaint/data/predimaint_pieces_data.xml</code> et <code>odoo/predimaint/tests/test_predimaint.py</code>.</div>
+  <p class="dire">Les pièces et les règles sont des données XML. Je les ai générées avec un script pour éviter les erreurs de saisie.</p>
+  <p class="dire">J'ai ajouté 2 tests : les 30 pièces sont complètes, et le stock de départ n'est pas doublé. Ça fait 19 tests en tout, et tous passent.</p>
+</div>
+
+<h2>Conclusion</h2>
+<p class="dire">La prochaine étape, c'est le kanban des équipements coloré par état de santé, et les graphiques des alertes.</p>
+
+<h2>Questions possibles</h2>
+<table>
+  <thead><tr><th style="width:34%">Question</th><th>Réponse courte</th></tr></thead>
+  <tbody>
+    <tr><td>Pourquoi <code>noupdate="1"</code> ?</td><td>Pour qu'une mise à jour du module n'écrase pas ce que l'utilisateur a changé, par exemple un prix.</td></tr>
+    <tr><td>Comment as-tu mis le stock de départ ?</td><td>Par un ajustement d'inventaire standard. La méthode ignore une pièce qui a déjà du stock, donc le stock n'est jamais doublé.</td></tr>
+    <tr><td>Quelle difficulté as-tu eue ?</td><td>Une balise <code>&lt;function&gt;</code> dans un bloc <code>noupdate</code> ne s'exécute qu'à l'installation. Je l'ai mise dans un bloc séparé.</td></tr>
+    <tr><td>Pourquoi <code>purchase_stock</code> ?</td><td>C'est lui qui fournit la route « Acheter ». Sans elle, la règle de stock minimum ne crée pas d'achat.</td></tr>
+    <tr><td>As-tu modifié le code d'Odoo ?</td><td>Non : héritage avec <code>_inherit</code> et données XML seulement.</td></tr>
+    <tr><td>Pourquoi les prix sont en $ ?</td><td>C'est la devise par défaut de la société dans ma base de test. Les prix sont pensés en dinars ; je peux passer la société en TND.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

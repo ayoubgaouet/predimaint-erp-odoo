@@ -13,6 +13,12 @@
               action="predimaint_alert_action"
               sequence="10"/>
 
+    <menuitem id="menu_predimaint_alert_analysis"
+              name="Analyse des alertes"
+              parent="menu_predimaint_root"
+              action="predimaint_alert_action_analysis"
+              sequence="15"/>
+
     <menuitem id="menu_predimaint_threshold"
               name="Seuils capteurs"
               parent="menu_predimaint_root"
