@@ -34,6 +34,14 @@ Cahier des charges : `Cahier des charges — Plateforme de maintenance prédicti
 - **Demandes** (`maintenance.request`, par héritage) : type « Prédictive » ajouté
   (`selection_add`), alerte d'origine et alertes rattachées.
 - **Données** : 2 équipes, 4 catégories, 20 équipements `PRESSE-01`…`POMPE-05`, 19 seuils.
+- **Escalade** (séance S16) : action planifiée toutes les 15 minutes ; une alerte critique encore
+  « Nouvelle » après 2 h (paramètre système `predimaint.escalation_delay_hours`) reçoit une activité
+  « À faire » pour le responsable et un message à l'équipe. Une alerte n'est escaladée qu'une fois.
+- **Groupes** (séance S16, menu Paramètres › Utilisateurs, catégorie « PrediMaint ») :
+  **Technicien** (alertes de son équipe, lecture seule), **Responsable maintenance** (toutes les
+  alertes, décisions, seuils), **Direction** (lecture de tout et analyses), **Utilisateur API**
+  (connecteur Big Data : crée des alertes, ne supprime rien). Un employé sans groupe PrediMaint
+  ne voit pas les alertes.
 
 ## Installation
 
@@ -94,7 +102,7 @@ Run > Edit Configurations > « + » > Python :
 
 ## Tests
 
-Les tests (`odoo/predimaint/tests/test_predimaint.py`, `TransactionCase`) s'exécutent sur
+Les tests (`odoo/predimaint/tests/`, `TransactionCase`, 35 tests) s'exécutent sur
 une base **séparée** `predimaint_test` (créée en `C`/`C` comme ci-dessus), jamais sur la base de travail :
 
 ```powershell
@@ -112,3 +120,6 @@ Pour relancer sur une base déjà créée, remplacer `-i predimaint` par `-u pre
 Le mot de passe (ou mieux, une clé d'API : Préférences > Sécurité du compte > Nouvelle clé
 d'API) est demandé au clavier, ou lu dans la variable d'environnement `ODOO_KEY`.
 Il n'est jamais écrit dans le dépôt.
+
+Pour le connecteur Big Data, créer un utilisateur dédié (ex. `connecteur_bigdata`) avec le seul groupe
+PrediMaint « Utilisateur API (connecteur Big Data) », puis lui générer une clé d'API.

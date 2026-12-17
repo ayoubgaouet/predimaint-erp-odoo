@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Séance S16 : groupes d'utilisateurs PrediMaint (cahier des charges, acteurs).
+         Les opérateurs de production n'ont pas de groupe PrediMaint : ils déclarent
+         les pannes avec les demandes de maintenance standard d'Odoo. -->
+    <record id="module_category_predimaint" model="ir.module.category">
+        <field name="name">PrediMaint</field>
+        <field name="description">Accès aux alertes prédictives et aux seuils capteurs.</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- Technicien : voit les alertes de son équipe, ne décide pas. -->
+    <record id="group_predimaint_technician" model="res.groups">
+        <field name="name">Technicien</field>
+        <field name="category_id" ref="module_category_predimaint"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Lit les alertes de son équipe de maintenance et les seuils.</field>
+    </record>
+
+    <!-- Direction : lecture de toutes les alertes et des analyses, sans décision. -->
+    <record id="group_predimaint_direction" model="res.groups">
+        <field name="name">Direction</field>
+        <field name="category_id" ref="module_category_predimaint"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Lit toutes les alertes et les analyses (indicateurs), sans modifier.</field>
+    </record>
+
+    <!-- Responsable maintenance : décide (valider, fausse alerte), règle les seuils,
+         reçoit les relances d'escalade. -->
+    <record id="group_predimaint_manager" model="res.groups">
+        <field name="name">Responsable maintenance</field>
+        <field name="category_id" ref="module_category_predimaint"/>
+        <field name="implied_ids" eval="[(4, ref('group_predimaint_technician')),
+                                         (4, ref('group_predimaint_direction')),
+                                         (4, ref('maintenance.group_equipment_manager'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Valide les alertes, classe les fausses alertes, règle les seuils.</field>
+    </record>
+
+    <!-- Utilisateur technique du connecteur Big Data (XML-RPC, clé d'API). -->
+    <record id="group_predimaint_api" model="res.groups">
+        <field name="name">Utilisateur API (connecteur Big Data)</field>
+        <field name="category_id" ref="module_category_predimaint"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Crée des alertes par create_from_api ; ne peut rien supprimer.</field>
+    </record>
+
+    <!-- Règles d'enregistrement (lignes) -->
+    <record id="rule_alert_technician_team" model="ir.rule">
+        <field name="name">PrediMaint : un technicien ne voit que les alertes de son équipe</field>
+        <field name="model_id" ref="model_predimaint_alert"/>
+        <field name="domain_force">['|', ('maintenance_team_id', '=', False),
+                                    ('maintenance_team_id.member_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_predimaint_technician'))]"/>
+    </record>
+
+    <record id="rule_alert_all" model="ir.rule">
+        <field name="name">PrediMaint : toutes les alertes (responsable, direction, API)</field>
+        <field name="model_id" ref="model_predimaint_alert"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_predimaint_manager')),
+                                    (4, ref('group_predimaint_direction')),
+                                    (4, ref('group_predimaint_api'))]"/>
+    </record>
+</odoo>

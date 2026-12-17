@@ -13,7 +13,8 @@
             <!-- Bouton intelligent « Alertes » dans la zone des boutons -->
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button name="action_view_alerts" type="object"
-                        class="oe_stat_button" icon="fa-bell">
+                        class="oe_stat_button" icon="fa-bell"
+                        groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api">
                     <field name="alert_count" widget="statinfo" string="Alertes"/>
                 </button>
             </xpath>
@@ -34,11 +35,11 @@
                         <group string="Indicateurs (Spark batch)">
                             <field name="pm_mtbf_hours"/>
                             <field name="availability_rate"/>
-                            <field name="alert_count"/>
+                            <field name="alert_count" groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api"/>
                         </group>
                     </group>
-                    <separator string="Seuils applicables (catégorie)"/>
-                    <field name="threshold_ids" nolabel="1">
+                    <separator string="Seuils applicables (catégorie)" groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api"/>
+                    <field name="threshold_ids" nolabel="1" groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api">
                         <tree>
                             <field name="measure_type"/>
                             <field name="alert_threshold"/>
@@ -46,8 +47,8 @@
                             <field name="unit"/>
                         </tree>
                     </field>
-                    <separator string="Dernières alertes"/>
-                    <field name="alert_ids" nolabel="1" readonly="1">
+                    <separator string="Dernières alertes" groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api"/>
+                    <field name="alert_ids" nolabel="1" readonly="1" groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api">
                         <tree limit="10"
                               decoration-danger="severity == 'critique' and state == 'new'"
                               decoration-warning="severity == 'surveillance' and state == 'new'"

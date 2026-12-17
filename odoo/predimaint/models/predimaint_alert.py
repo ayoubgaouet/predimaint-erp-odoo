@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 from markupsafe import Markup, escape
 
+from datetime import timedelta
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -28,7 +30,7 @@ API_ALLOWED_KEYS = {
 class PredimaintAlert(models.Model):
     _name = 'predimaint.alert'
     _description = 'Alerte prédictive PrediMaint'
-    _inherit = ['mail.thread']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'alert_date desc, id desc'
 
     name = fields.Char(
@@ -58,6 +60,9 @@ class PredimaintAlert(models.Model):
     request_id = fields.Many2one(
         'maintenance.request', string="Demande d'intervention liée",
         ondelete='set null', index=True, tracking=True, copy=False)
+    # Séance S16 : escalade des alertes critiques non traitées.
+    escalated = fields.Boolean(string='Escaladée', readonly=True, copy=False, tracking=True)
+    escalation_date = fields.Datetime(string="Date d'escalade", readonly=True, copy=False)
 
     # ------------------------------------------------------------------
     # Création : référence par séquence ALR0001, ALR0002...
@@ -103,6 +108,9 @@ class PredimaintAlert(models.Model):
                 "Champs non autorisés dans l'appel API : %s",
                 ', '.join(sorted(unknown))))
 
+        # Le droit de créer une alerte est vérifié pour l'utilisateur appelant
+        # (groupe « Utilisateur API » ou « Responsable »).
+        self.check_access_rights('create')
         equipment = self._api_find_equipment(vals)
         measure_type = vals.get('measure_type')
         if measure_type not in dict(MEASURE_TYPES):
@@ -148,11 +156,14 @@ class PredimaintAlert(models.Model):
             'severity': severity,
             'alert_date': alert_date,
         })
-        equipment.last_measure_date = alert.alert_date
+        # sudo : l'utilisateur API n'a pas le droit de modifier les équipements.
+        equipment.sudo().last_measure_date = alert.alert_date
 
         request_created = False
         if severity == 'critique':
-            request_created = alert._link_or_create_request()
+            # sudo : la recherche de la demande ouverte doit voir toutes les demandes
+            # de la machine (sinon doublon), quel que soit l'utilisateur appelant.
+            request_created = alert.sudo()._link_or_create_request()
 
         return {
             'alert_id': alert.id,
@@ -164,7 +175,9 @@ class PredimaintAlert(models.Model):
 
     @api.model
     def _api_find_equipment(self, vals):
-        Equipment = self.env['maintenance.equipment']
+        # sudo : les règles du module Maintenance limitent un simple utilisateur à
+        # « ses » équipements ; le connecteur doit pouvoir trouver toutes les machines.
+        Equipment = self.env['maintenance.equipment'].sudo()
         if vals.get('equipment_id'):
             equipment = Equipment.browse(int(vals['equipment_id'])).exists()
         elif vals.get('sensor_ref'):
@@ -294,7 +307,68 @@ class PredimaintAlert(models.Model):
             alert.state = 'false_alarm'
         return True
 
+    # ------------------------------------------------------------------
+    # Séance S16 : escalade (action planifiée)
+    # ------------------------------------------------------------------
+    @api.model
+    def _escalation_delay_hours(self):
+        """Délai avant escalade, réglable sans code :
+        Paramètres › Technique › Paramètres système › predimaint.escalation_delay_hours."""
+        value = self.env['ir.config_parameter'].sudo().get_param(
+            'predimaint.escalation_delay_hours', '2')
+        try:
+            return max(float(value), 0.0)
+        except ValueError:
+            return 2.0
+
+    @api.model
+    def _escalation_manager(self, team):
+        """Responsable à relancer : un responsable membre de l'équipe,
+        sinon le premier responsable maintenance."""
+        managers = self.env.ref('predimaint.group_predimaint_manager').users.filtered(
+            lambda u: u.active and not u.share and u != self.env.ref('base.user_root'))
+        in_team = managers.filtered(lambda u: u in team.member_ids) if team else managers.browse()
+        return (in_team or managers)[:1]
+
+    @api.model
+    def _cron_escalate_critical_alerts(self):
+        """Relance le responsable pour chaque alerte critique encore « Nouvelle »
+        après le délai : activité « À faire » sur l'alerte et message à l'équipe.
+        Une alerte n'est escaladée qu'une fois."""
+        limit = fields.Datetime.now() - timedelta(hours=self._escalation_delay_hours())
+        alerts = self.search([
+            ('severity', '=', 'critique'),
+            ('state', '=', 'new'),
+            ('escalated', '=', False),
+            ('alert_date', '<=', limit),
+        ])
+        todo = self.env.ref('mail.mail_activity_data_todo', raise_if_not_found=False)
+        for alert in alerts:
+            manager = alert._escalation_manager(alert.maintenance_team_id)
+            if manager:
+                alert.activity_schedule(
+                    activity_type_id=todo.id if todo else False,
+                    summary=_("Alerte critique non traitée : %s", alert.name),
+                    note=_("L'alerte critique %(alert)s (%(equipment)s) attend une décision "
+                           "depuis plus de %(hours)s h.", alert=alert.name,
+                           equipment=alert.equipment_id.display_name,
+                           hours=self._escalation_delay_hours()),
+                    user_id=manager.id,
+                    date_deadline=fields.Date.context_today(alert))
+            members = alert.maintenance_team_id.member_ids | manager
+            alert.message_post(
+                body=Markup(_(
+                    "<b>Escalade</b> : alerte critique non traitée depuis plus de "
+                    "%(hours)s h. Responsable relancé : %(manager)s.")) % {
+                        'hours': self._escalation_delay_hours(),
+                        'manager': escape(manager.name or _('aucun')),
+                },
+                partner_ids=members.partner_id.ids,
+                subtype_xmlid='mail.mt_comment')
+            alert.write({'escalated': True, 'escalation_date': fields.Datetime.now()})
+        return len(alerts)
+
     def action_reset_new(self):
         """Remettre à l'état « Nouvelle » (correction d'une erreur de saisie)."""
-        self.write({'state': 'new'})
+        self.write({'state': 'new', 'escalated': False, 'escalation_date': False})
         return True

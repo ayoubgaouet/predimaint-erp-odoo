@@ -1,5 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_predimaint_alert_user,predimaint.alert.user,model_predimaint_alert,base.group_user,1,0,0,0
-access_predimaint_alert_manager,predimaint.alert.manager,model_predimaint_alert,maintenance.group_equipment_manager,1,1,1,1
-access_predimaint_threshold_user,predimaint.sensor.threshold.user,model_predimaint_sensor_threshold,base.group_user,1,0,0,0
-access_predimaint_threshold_manager,predimaint.sensor.threshold.manager,model_predimaint_sensor_threshold,maintenance.group_equipment_manager,1,1,1,1
+access_predimaint_alert_technician,predimaint.alert.technician,model_predimaint_alert,group_predimaint_technician,1,0,0,0
+access_predimaint_alert_direction,predimaint.alert.direction,model_predimaint_alert,group_predimaint_direction,1,0,0,0
+access_predimaint_alert_manager,predimaint.alert.manager,model_predimaint_alert,group_predimaint_manager,1,1,1,1
+access_predimaint_alert_api,predimaint.alert.api,model_predimaint_alert,group_predimaint_api,1,1,1,0
+access_predimaint_threshold_technician,predimaint.sensor.threshold.technician,model_predimaint_sensor_threshold,group_predimaint_technician,1,0,0,0
+access_predimaint_threshold_direction,predimaint.sensor.threshold.direction,model_predimaint_sensor_threshold,group_predimaint_direction,1,0,0,0
+access_predimaint_threshold_api,predimaint.sensor.threshold.api,model_predimaint_sensor_threshold,group_predimaint_api,1,0,0,0
+access_predimaint_threshold_manager,predimaint.sensor.threshold.manager,model_predimaint_sensor_threshold,group_predimaint_manager,1,1,1,1

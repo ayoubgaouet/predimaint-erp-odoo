@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Séance S16 : escalade des alertes critiques non traitées -->
+    <data noupdate="1">
+        <record id="param_escalation_delay" model="ir.config_parameter">
+            <field name="key">predimaint.escalation_delay_hours</field>
+            <field name="value">2</field>
+        </record>
+    </data>
+
+    <record id="ir_cron_escalate_critical_alerts" model="ir.cron">
+        <field name="name">PrediMaint : escalade des alertes critiques non traitées</field>
+        <field name="model_id" ref="model_predimaint_alert"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_escalate_critical_alerts()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

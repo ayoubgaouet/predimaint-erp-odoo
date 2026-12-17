@@ -16,10 +16,10 @@
         <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='maintenance_type']" position="after">
-                <field name="alert_id" invisible="not alert_id"/>
+                <field name="alert_id" invisible="not alert_id" groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api"/>
             </xpath>
             <xpath expr="//sheet" position="inside">
-                <group string="Alertes PrediMaint rattachées" invisible="not alert_ids">
+                <group string="Alertes PrediMaint rattachées" invisible="not alert_ids" groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction,predimaint.group_predimaint_api">
                     <field name="alert_ids" nolabel="1" colspan="2" readonly="1">
                         <tree>
                             <field name="name"/>

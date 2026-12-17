@@ -170,3 +170,35 @@ Rapport QWeb « Fiche santé équipement », puis escalade automatique (`ir.cron
 ### Prochaine étape
 
 Escalade automatique (`ir.cron`) des alertes critiques non traitées sous 2 h, puis groupes de sécurité.
+
+## Séance S16 : 16/12/2026 · Escalade automatique et groupes de sécurité
+
+### Ce qui est réalisé
+
+| Élément | Détail |
+| --- | --- |
+| Escalade | Action planifiée `ir.cron` toutes les 15 minutes : chaque alerte **critique** encore « Nouvelle » après **2 h** reçoit une activité « À faire » pour le responsable maintenance (de préférence un responsable membre de l'équipe) et un message dans le fil de l'alerte, notifié aux membres de l'équipe (Discuss). Champs « Escaladée » et « Date d'escalade » ; filtre « Escaladées ». |
+| Paramétrage | Délai réglable sans code : paramètre système `predimaint.escalation_delay_hours` (2 par défaut). |
+| Groupes | Catégorie « PrediMaint » : **Technicien**, **Responsable maintenance**, **Direction**, **Utilisateur API**. Les opérateurs restent de simples employés (demandes standard). |
+| Règles | Technicien : seulement les alertes de **son équipe** (règle `ir.rule` sur `maintenance_team_id.member_ids`), lecture seule ; responsable : tout, décisions et seuils ; direction : lecture de tout et menu « Analyse des alertes » ; API : création d'alertes, aucune suppression. Boutons de décision réservés au responsable ; onglets et boutons d'alertes masqués aux employés sans groupe. |
+| Tests | 13 tests ajoutés (`tests/test_s16.py`) avec de vrais utilisateurs non administrateurs : **35 tests, 0 échec, 0 erreur**. Module en version `17.0.1.4.0`. |
+| Essai réel | Base `predimaint` mise à jour ; lancement manuel de l'action planifiée : les 4 alertes critiques non traitées (ALR0001, ALR0017, ALR0019, ALR0021) sont escaladées, avec une activité pour le responsable. |
+
+### Difficultés et corrections
+
+| Problème | Correction |
+| --- | --- |
+| Avec un vrai utilisateur API (non administrateur), `create_from_api` répondait « Équipement introuvable » : les règles du module Maintenance limitent un utilisateur à ses propres équipements. | Le droit de créer une alerte est vérifié pour l'appelant (`check_access_rights`), puis la recherche de la machine et le rattachement à la demande ouverte se font en `sudo()`. Sans cela, la recherche de la demande ouverte aurait aussi créé des doublons. |
+| Un employé sans groupe PrediMaint ouvrant une fiche équipement aurait eu une erreur d'accès (onglet Santé, nombre d'alertes). | Attribut `groups` sur les éléments d'alertes ajoutés par héritage de vue. |
+| Ne pas relancer le responsable à chaque passage de l'action planifiée. | Une alerte n'est escaladée qu'une fois (champ `escalated`), remis à zéro par « Remettre à Nouvelle ». |
+
+### Choix à justifier
+
+- **Activité Odoo plutôt qu'e-mail** : visible dans la cloche et la vue « Activités », sans serveur de messagerie.
+- **Escalade sans décision automatique** : la plateforme relance, mais c'est toujours le responsable qui valide ou classe en fausse alerte (cahier des charges : pas de planification automatique).
+- **Règles par équipe** : le technicien ne voit que ce qui le concerne ; la direction voit tout pour les indicateurs.
+
+### Prochaine étape (S17, jeudi 24/12)
+
+Pièces et stock (consommation sur une demande, réapprovisionnement), indicateurs MTTR, MTBF, disponibilité et taux de fausses alertes, recette complète et installation sur une base vierge.
+

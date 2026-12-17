@@ -4,7 +4,7 @@
     <menuitem id="menu_predimaint_root"
               name="PrediMaint"
               parent="maintenance.menu_maintenance_title"
-              groups="maintenance.group_equipment_manager,base.group_user"
+              groups="predimaint.group_predimaint_technician,predimaint.group_predimaint_direction"
               sequence="5"/>
 
     <menuitem id="menu_predimaint_alert"
@@ -17,6 +17,7 @@
               name="Analyse des alertes"
               parent="menu_predimaint_root"
               action="predimaint_alert_action_analysis"
+              groups="predimaint.group_predimaint_manager,predimaint.group_predimaint_direction"
               sequence="15"/>
 
     <menuitem id="menu_predimaint_threshold"

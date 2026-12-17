@@ -28,6 +28,8 @@
                        decoration-success="state == 'done'"
                        decoration-muted="state == 'false_alarm'"/>
                 <field name="request_id" optional="show"/>
+                <field name="escalated" optional="show" widget="boolean_toggle" readonly="1"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
             </tree>
         </field>
     </record>
@@ -42,13 +44,13 @@
                     <button name="action_validate" type="object"
                             string="Valider et créer la demande"
                             class="btn-primary" invisible="state != 'new'"
-                            groups="maintenance.group_equipment_manager"/>
+                            groups="predimaint.group_predimaint_manager"/>
                     <button name="action_false_alarm" type="object"
                             string="Fausse alerte" invisible="state != 'new'"
-                            groups="maintenance.group_equipment_manager"/>
+                            groups="predimaint.group_predimaint_manager"/>
                     <button name="action_reset_new" type="object"
                             string="Remettre à Nouvelle" invisible="state == 'new'"
-                            groups="maintenance.group_equipment_manager"/>
+                            groups="predimaint.group_predimaint_manager"/>
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -80,10 +82,13 @@
                     </group>
                     <group>
                         <field name="request_id" readonly="1"/>
+                        <field name="escalated" invisible="not escalated"/>
+                        <field name="escalation_date" invisible="not escalated"/>
                     </group>
                 </sheet>
                 <div class="oe_chatter">
                     <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
                     <field name="message_ids"/>
                 </div>
             </form>
@@ -102,6 +107,7 @@
                 <filter name="filter_new" string="Nouvelles" domain="[('state', '=', 'new')]"/>
                 <filter name="filter_critical" string="Critiques" domain="[('severity', '=', 'critique')]"/>
                 <filter name="filter_false" string="Fausses alertes" domain="[('state', '=', 'false_alarm')]"/>
+                <filter name="filter_escalated" string="Escaladées" domain="[('escalated', '=', True)]"/>
                 <separator/>
                 <filter name="filter_date" string="Date de l'alerte" date="alert_date"/>
                 <group expand="0" string="Regrouper par">
